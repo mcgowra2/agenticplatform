@@ -1,0 +1,166 @@
+AWS Well-Architected Framework - Architecture Review Guide
+
+The AWS Well-Architected Framework describes key concepts, design principles, and architectural best practices for designing and running workloads in the cloud. It is organized around six pillars.
+
+=== PILLAR 1: OPERATIONAL EXCELLENCE ===
+
+Design Principles:
+- Perform operations as code (Infrastructure as Code using CloudFormation, CDK, or Terraform)
+- Make frequent, small, reversible changes
+- Refine operations procedures frequently
+- Anticipate failure and learn from all operational failures
+- Use managed services to reduce operational burden
+
+Key Services and Patterns:
+- AWS CloudFormation / AWS CDK for infrastructure as code
+- AWS Config for configuration compliance
+- Amazon CloudWatch for monitoring and observability
+- AWS Systems Manager for operations management
+- AWS X-Ray for distributed tracing
+- Amazon EventBridge for event-driven architectures
+
+Architecture Review Checklist:
+- Are runbooks and playbooks documented and automated?
+- Is infrastructure defined as code and version-controlled?
+- Are deployments automated with rollback capabilities?
+- Is there centralized logging and monitoring?
+- Are operational metrics and KPIs defined and tracked?
+- Is there a process for learning from operational events?
+
+=== PILLAR 2: SECURITY ===
+
+Design Principles:
+- Implement a strong identity foundation (least privilege access)
+- Maintain traceability with logging and auditing
+- Apply security at all layers (edge, VPC, subnet, instance, OS, application)
+- Automate security best practices
+- Protect data in transit and at rest
+- Keep people away from data
+- Prepare for security events
+
+Key Services and Patterns:
+- AWS IAM and IAM Identity Center for identity management
+- AWS Organizations and Service Control Policies for governance
+- AWS KMS for encryption key management
+- AWS Certificate Manager for TLS certificates
+- Amazon GuardDuty for threat detection
+- AWS Security Hub for security posture management
+- AWS WAF and AWS Shield for perimeter protection
+- Amazon VPC for network isolation (security groups, NACLs, private subnets)
+- AWS CloudTrail for API activity logging
+
+Architecture Review Checklist:
+- Is least privilege access enforced across all IAM roles and policies?
+- Is MFA enabled for all human users, especially root accounts?
+- Is data encrypted at rest and in transit?
+- Are security groups and NACLs properly configured?
+- Is there network segmentation (public/private subnets)?
+- Are secrets managed using AWS Secrets Manager or Parameter Store?
+- Is there centralized security monitoring and alerting?
+- Is there an incident response plan?
+
+=== PILLAR 3: RELIABILITY ===
+
+Design Principles:
+- Automatically recover from failure
+- Test recovery procedures
+- Scale horizontally to increase aggregate workload availability
+- Stop guessing capacity (use auto-scaling)
+- Manage change through automation
+
+Key Services and Patterns:
+- Elastic Load Balancing for distributing traffic
+- Amazon EC2 Auto Scaling for dynamic capacity
+- Multi-AZ deployments for high availability
+- Multi-Region architectures for disaster recovery
+- Amazon RDS Multi-AZ for database resilience
+- Amazon S3 for durable storage (99.999999999% durability)
+- Amazon Route 53 for DNS failover
+- AWS Backup for centralized backup management
+
+Architecture Review Checklist:
+- Is the workload deployed across multiple Availability Zones?
+- Are there auto-scaling policies for variable workloads?
+- Is there a disaster recovery strategy (Backup/Restore, Pilot Light, Warm Standby, Multi-Site)?
+- Are RTO and RPO defined and tested?
+- Are there health checks and automated failover mechanisms?
+- Is there dependency isolation to prevent cascading failures?
+- Are backups automated and regularly tested?
+
+=== PILLAR 4: PERFORMANCE EFFICIENCY ===
+
+Design Principles:
+- Democratize advanced technologies (use managed services)
+- Go global in minutes (use multiple regions, CloudFront)
+- Use serverless architectures where appropriate
+- Experiment more often
+- Consider mechanical sympathy (use the right tool for the job)
+
+Key Services and Patterns:
+- Amazon EC2 (right-sizing instances, Graviton processors)
+- AWS Lambda for serverless compute
+- Amazon ECS/EKS for container orchestration
+- Amazon CloudFront for content delivery
+- Amazon ElastiCache / Amazon DynamoDB DAX for caching
+- Amazon DynamoDB for NoSQL at scale
+- Amazon Aurora for relational database performance
+
+Architecture Review Checklist:
+- Are compute resources right-sized for the workload?
+- Is caching used at appropriate layers (CDN, application, database)?
+- Are serverless services used where they provide better efficiency?
+- Is the database engine appropriate for the access patterns?
+- Are there performance benchmarks and load testing procedures?
+- Is content delivered via a CDN for global users?
+- Are asynchronous patterns used where appropriate (SQS, SNS)?
+
+=== PILLAR 5: COST OPTIMIZATION ===
+
+Design Principles:
+- Implement cloud financial management
+- Adopt a consumption model (pay for what you use)
+- Measure overall efficiency
+- Stop spending money on undifferentiated heavy lifting
+- Analyze and attribute expenditure
+
+Key Services and Patterns:
+- AWS Cost Explorer for cost analysis
+- AWS Budgets for cost alerts
+- Reserved Instances and Savings Plans for committed use
+- Spot Instances for fault-tolerant workloads
+- Amazon S3 Intelligent-Tiering for storage optimization
+- AWS Trusted Advisor for optimization recommendations
+- AWS Compute Optimizer for right-sizing
+
+Architecture Review Checklist:
+- Is there visibility into costs and usage across all accounts?
+- Are resources tagged for cost allocation?
+- Are there idle or underutilized resources?
+- Are Reserved Instances or Savings Plans used for steady-state workloads?
+- Is data lifecycle management configured (S3 lifecycle policies)?
+- Are there cost anomaly alerts?
+- Is the architecture using the most cost-effective services for the workload?
+
+=== PILLAR 6: SUSTAINABILITY ===
+
+Design Principles:
+- Understand your impact
+- Establish sustainability goals
+- Maximize utilization
+- Anticipate and adopt new, more efficient offerings
+- Use managed services to share infrastructure
+- Reduce the downstream impact of your cloud workloads
+
+Key Services and Patterns:
+- Graviton processors for energy efficiency
+- AWS Lambda for scaling to zero
+- Amazon S3 Intelligent-Tiering to reduce storage footprint
+- Region selection based on carbon intensity
+- Auto-scaling to match demand
+
+Architecture Review Checklist:
+- Are workloads right-sized to maximize resource utilization?
+- Are energy-efficient instance types (e.g., Graviton) considered?
+- Is there a strategy to scale down during off-peak hours?
+- Are unused resources decommissioned?
+- Is data retention and archival optimized?

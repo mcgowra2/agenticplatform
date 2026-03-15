@@ -1,0 +1,166 @@
+Google Cloud Well-Architected Framework - Architecture Review Guide
+
+The Google Cloud Architecture Framework provides recommendations and describes best practices to help architects, developers, administrators, and other cloud practitioners design and operate a cloud topology that is secure, efficient, resilient, high-performing, and cost-effective. It is organized around six pillars.
+
+=== PILLAR 1: OPERATIONAL EXCELLENCE ===
+
+Design Principles:
+- Automate deployments and operations
+- Monitor everything and create actionable alerts
+- Define and enforce processes for incident management
+- Use infrastructure as code
+- Establish a culture of continuous improvement
+
+Key Services and Patterns:
+- Cloud Deployment Manager or Terraform for IaC
+- Cloud Build and Cloud Deploy for CI/CD
+- Cloud Monitoring and Cloud Logging for observability
+- Cloud Trace and Cloud Profiler for application performance
+- Error Reporting for automated error detection
+- Google Cloud Operations Suite (formerly Stackdriver)
+- Config Connector for Kubernetes-native resource management
+
+Architecture Review Checklist:
+- Is infrastructure managed as code with version control?
+- Are CI/CD pipelines configured with automated testing?
+- Is Cloud Monitoring configured with SLOs and alerting policies?
+- Are structured logs ingested into Cloud Logging?
+- Is distributed tracing enabled with Cloud Trace?
+- Are incident response processes documented and rehearsed?
+- Are deployments automated with rollback capabilities?
+
+=== PILLAR 2: SECURITY ===
+
+Design Principles:
+- Design for defense in depth
+- Use identity-based access with least privilege
+- Automate security controls
+- Protect data at rest and in transit
+- Implement network security controls
+- Continuously detect and respond to threats
+
+Key Services and Patterns:
+- Cloud IAM for identity and access management
+- Organization policies for governance at scale
+- VPC Service Controls for data exfiltration prevention
+- Cloud KMS and Cloud HSM for encryption key management
+- Cloud Armor for DDoS protection and WAF
+- Security Command Center for security posture management
+- Binary Authorization for container image integrity
+- BeyondCorp Enterprise for zero-trust access
+- Chronicle for security analytics (SIEM)
+
+Architecture Review Checklist:
+- Is Cloud IAM configured with least privilege and no overly permissive roles?
+- Are service accounts properly scoped with minimal permissions?
+- Is data encrypted at rest (Google-managed, CMEK, or CSEK)?
+- Is data encrypted in transit (TLS)?
+- Are VPC firewall rules restrictive and well-documented?
+- Is VPC Service Controls configured for sensitive projects?
+- Is Security Command Center enabled for vulnerability detection?
+- Are audit logs enabled and exported to a central sink?
+- Is there a security incident response plan?
+
+=== PILLAR 3: RELIABILITY ===
+
+Design Principles:
+- Design for high availability with redundancy
+- Implement graceful degradation
+- Design for scalability to handle peak load
+- Automate failure detection and recovery
+- Test reliability through chaos engineering
+
+Key Services and Patterns:
+- Regional and multi-regional resources for high availability
+- Cloud Load Balancing (global, regional, internal, external)
+- Managed Instance Groups with auto-scaling and auto-healing
+- Cloud Spanner for globally consistent, highly available database
+- Cloud SQL with high availability configuration
+- Memorystore for managed Redis/Memcached
+- Cloud Storage with multi-regional buckets
+- Cloud DNS with failover routing policies
+
+Architecture Review Checklist:
+- Is the application deployed across multiple zones or regions?
+- Is there auto-scaling configured for compute resources?
+- Are health checks configured for load balancers and instance groups?
+- Is there a disaster recovery plan with defined RTO and RPO?
+- Are backups automated and regularly tested?
+- Is there circuit-breaker logic in service-to-service communication?
+- Are SLOs defined and monitored with error budgets?
+- Is there capacity planning for anticipated growth?
+
+=== PILLAR 4: PERFORMANCE OPTIMIZATION ===
+
+Design Principles:
+- Use the right services for the workload
+- Design for horizontal scaling
+- Optimize network performance
+- Leverage caching at multiple levels
+- Monitor and continuously tune performance
+
+Key Services and Patterns:
+- Compute Engine with custom machine types for right-sizing
+- Google Kubernetes Engine (GKE) for container orchestration
+- Cloud Run for serverless containers
+- Cloud Functions for event-driven serverless compute
+- Cloud CDN for edge caching and content delivery
+- Memorystore for in-memory caching
+- BigQuery for analytics at scale
+- AlloyDB for high-performance PostgreSQL-compatible database
+- Cloud Pub/Sub for asynchronous messaging
+
+Architecture Review Checklist:
+- Are compute resources right-sized using Recommender insights?
+- Is auto-scaling configured with appropriate min/max and target utilization?
+- Is Cloud CDN enabled for static and cacheable content?
+- Is caching implemented at the application layer (Memorystore)?
+- Are performance benchmarks established and monitored?
+- Is the right database chosen for the access pattern (Cloud SQL, Firestore, Bigtable, Spanner)?
+- Are asynchronous processing patterns used (Pub/Sub, Cloud Tasks)?
+- Is load testing performed with realistic scenarios?
+
+=== PILLAR 5: COST OPTIMIZATION ===
+
+Design Principles:
+- Understand and forecast costs
+- Optimize resource utilization
+- Use committed use discounts for predictable workloads
+- Monitor and control spending with budgets
+- Choose cost-effective resources and pricing models
+
+Key Services and Patterns:
+- Cloud Billing reports and Cost Table for cost visibility
+- Budgets and alerts for cost control
+- Committed Use Discounts (CUDs) for sustained savings
+- Preemptible and Spot VMs for fault-tolerant workloads
+- Recommender for right-sizing and idle resource detection
+- Active Assist for automated optimization
+- Cloud Storage classes (Standard, Nearline, Coldline, Archive)
+- Sustained use discounts (automatic for Compute Engine)
+
+Architecture Review Checklist:
+- Are Cloud Billing budgets and alerts configured?
+- Are resources labeled for cost allocation and reporting?
+- Are CUDs used for steady-state workloads?
+- Are Spot/Preemptible VMs used for batch and fault-tolerant workloads?
+- Are idle resources identified and removed (Recommender)?
+- Is Cloud Storage using appropriate storage classes with lifecycle policies?
+- Are dev/test environments scaled down or shut down when unused?
+- Is there a regular FinOps review cadence?
+
+=== PILLAR 6: SUSTAINABILITY ===
+
+Design Principles:
+- Choose regions with low carbon intensity
+- Optimize resource utilization to minimize waste
+- Use serverless and managed services for better resource sharing
+- Leverage Google Cloud's carbon-neutral infrastructure
+- Monitor carbon footprint with Carbon Footprint dashboard
+
+Architecture Review Checklist:
+- Has region selection considered carbon intensity?
+- Are workloads right-sized to maximize utilization?
+- Are serverless services used where appropriate?
+- Is auto-scaling configured to scale down during off-peak?
+- Is the Carbon Footprint dashboard reviewed regularly?

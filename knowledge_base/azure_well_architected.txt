@@ -1,0 +1,144 @@
+Azure Well-Architected Framework - Architecture Review Guide
+
+The Azure Well-Architected Framework is a set of quality-driven tenets, architectural decision points, and review tools that help solution architects build a technical foundation for their workloads. It is organized around five pillars.
+
+=== PILLAR 1: OPERATIONAL EXCELLENCE ===
+
+Design Principles:
+- Optimize build and release processes with DevOps practices
+- Understand operational health through monitoring
+- Use automation to reduce effort and human error
+- Embrace continuous improvement through learning from failures
+- Use infrastructure as code (ARM templates, Bicep, Terraform)
+
+Key Services and Patterns:
+- Azure DevOps / GitHub Actions for CI/CD pipelines
+- Azure Monitor and Application Insights for observability
+- Azure Resource Manager (ARM) templates and Bicep for IaC
+- Azure Policy for governance and compliance
+- Azure Automation for runbook automation
+- Azure Log Analytics for centralized log management
+- Azure Service Health for platform-level notifications
+
+Architecture Review Checklist:
+- Is infrastructure defined as code and stored in source control?
+- Are CI/CD pipelines configured with automated testing and rollback?
+- Is there centralized monitoring with alerts for key metrics?
+- Are operational procedures documented and automated?
+- Is Application Insights configured for application-level telemetry?
+- Are Azure Policy assignments enforcing organizational standards?
+
+=== PILLAR 2: SECURITY ===
+
+Design Principles:
+- Plan resources and how to harden them (defense in depth)
+- Automate and use least privilege
+- Classify, encrypt, and protect data
+- Implement identity management with Azure AD (Entra ID)
+- Reduce the attack surface
+- Continuously monitor and detect threats
+
+Key Services and Patterns:
+- Microsoft Entra ID (Azure AD) for identity management
+- Azure RBAC for role-based access control
+- Azure Key Vault for secrets, keys, and certificate management
+- Azure DDoS Protection for network protection
+- Microsoft Defender for Cloud for security posture management
+- Azure Firewall and Network Security Groups for network segmentation
+- Azure Private Link and Private Endpoints for private connectivity
+- Azure Front Door WAF for web application protection
+- Microsoft Sentinel for SIEM and SOAR
+
+Architecture Review Checklist:
+- Is Entra ID (Azure AD) used for authentication with MFA enabled?
+- Is RBAC configured with least privilege across subscriptions and resources?
+- Are secrets and keys stored in Azure Key Vault?
+- Is data encrypted at rest (Azure Storage Service Encryption) and in transit (TLS)?
+- Are Network Security Groups properly configured?
+- Is private connectivity used where possible (Private Endpoints)?
+- Is Microsoft Defender for Cloud enabled and monitored?
+- Are there security baselines and compliance assessments?
+
+=== PILLAR 3: RELIABILITY ===
+
+Design Principles:
+- Design for business requirements (define RTO and RPO)
+- Design for failure (expect and handle component failures)
+- Observe application health with monitoring
+- Drive automation to minimize errors
+- Design for self-healing and scale-out
+
+Key Services and Patterns:
+- Azure Availability Zones for high availability within a region
+- Azure Paired Regions for disaster recovery
+- Azure Load Balancer and Application Gateway for traffic distribution
+- Azure Traffic Manager and Azure Front Door for global load balancing
+- Azure Site Recovery for disaster recovery orchestration
+- Azure Cosmos DB with multi-region writes
+- Azure SQL Database with geo-replication
+
+Architecture Review Checklist:
+- Is the application deployed across Availability Zones?
+- Is there a defined disaster recovery strategy with Azure Site Recovery?
+- Are RTO and RPO targets documented and tested?
+- Is there auto-scaling configured for variable load?
+- Are health probes configured for load balancers?
+- Is there circuit-breaker and retry logic in the application?
+- Are backups automated with appropriate retention policies?
+- Are dependencies identified and failure modes documented?
+
+=== PILLAR 4: PERFORMANCE EFFICIENCY ===
+
+Design Principles:
+- Design for scaling out (horizontal scaling)
+- Shift-left on performance testing
+- Continuously monitor and optimize performance
+- Use the right data store for the job (polyglot persistence)
+- Design for network efficiency
+
+Key Services and Patterns:
+- Azure Virtual Machine Scale Sets for auto-scaling compute
+- Azure App Service for managed web hosting with auto-scale
+- Azure Functions for serverless, event-driven compute
+- Azure Container Apps / AKS for container orchestration
+- Azure CDN and Azure Front Door for content delivery
+- Azure Cache for Redis for application caching
+- Azure Cosmos DB for globally distributed low-latency data
+- Azure SQL Database with elastic pools
+
+Architecture Review Checklist:
+- Are compute resources appropriately sized for the workload?
+- Is auto-scaling configured with appropriate rules?
+- Is caching used at the application, database, and CDN layers?
+- Are performance baselines established and monitored?
+- Is load testing performed regularly?
+- Is the correct database technology used for the access pattern?
+- Are asynchronous processing patterns used (Azure Service Bus, Azure Queue)?
+
+=== PILLAR 5: COST OPTIMIZATION ===
+
+Design Principles:
+- Choose the correct resources and pricing model
+- Set up budgets and maintain cost constraints
+- Dynamically allocate and deallocate resources to match demand
+- Optimize workloads through modernization
+- Continuously monitor and optimize costs
+
+Key Services and Patterns:
+- Azure Cost Management + Billing for cost analysis
+- Azure Advisor for optimization recommendations
+- Azure Reservations and Savings Plans for committed use
+- Spot VMs for interruptible workloads
+- Azure Hybrid Benefit for existing Windows/SQL Server licenses
+- Azure Policy for enforcing tagging and resource governance
+- Azure Dev/Test pricing for non-production environments
+
+Architecture Review Checklist:
+- Is Azure Cost Management configured with budgets and alerts?
+- Are resources tagged for cost allocation and chargeback?
+- Are Azure Reservations or Savings Plans used for predictable workloads?
+- Are dev/test environments using appropriate pricing tiers?
+- Are idle resources identified and deallocated?
+- Is there a regular cost review cadence?
+- Is auto-shutdown configured for non-production resources?
+- Are storage tiers (Hot, Cool, Archive) used appropriately?
