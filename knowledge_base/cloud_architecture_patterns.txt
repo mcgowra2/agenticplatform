@@ -1,0 +1,105 @@
+Cloud Architecture Review - Common Patterns and Anti-Patterns
+
+=== CLOUD PROVIDER IDENTIFICATION GUIDE ===
+
+When reviewing an architecture diagram, identify the cloud provider by looking for these service names and icons:
+
+AWS Indicators:
+- Services prefixed with "Amazon" or "AWS" (e.g., Amazon EC2, AWS Lambda, Amazon S3)
+- Orange/amber color scheme in diagrams
+- Services: EC2, S3, RDS, DynamoDB, Lambda, API Gateway, CloudFront, Route 53, ECS, EKS, SQS, SNS, Kinesis, Redshift, Aurora, ElastiCache, VPC, IAM, CloudWatch, CloudFormation, CodePipeline
+- Networking: VPC, Subnets, Internet Gateway, NAT Gateway, Transit Gateway, Direct Connect
+
+Azure Indicators:
+- Services prefixed with "Azure" or using Microsoft branding
+- Blue color scheme in diagrams
+- Services: Azure VMs, Blob Storage, Azure SQL, Cosmos DB, Azure Functions, API Management, Azure CDN, Azure DNS, AKS, ACI, Service Bus, Event Hubs, Synapse Analytics, Azure Cache for Redis
+- Networking: VNet, Subnets, Application Gateway, Azure Firewall, ExpressRoute, Azure Front Door
+
+GCP Indicators:
+- Services prefixed with "Cloud" or "Google" (e.g., Cloud Run, Google Kubernetes Engine)
+- Multi-color (blue, red, yellow, green) scheme
+- Services: Compute Engine, Cloud Storage, Cloud SQL, Firestore, Cloud Functions, Apigee, Cloud CDN, Cloud DNS, GKE, Cloud Run, Pub/Sub, Dataflow, BigQuery, Memorystore, Cloud Spanner
+- Networking: VPC, Subnets, Cloud Load Balancing, Cloud Armor, Cloud Interconnect
+
+Multi-Cloud Indicators:
+- Mix of service names from multiple providers
+- Kubernetes (GKE, EKS, AKS) as abstraction layer
+- Terraform or Pulumi for multi-cloud IaC
+- Service mesh (Istio, Consul) for cross-cloud networking
+
+=== COMMON ARCHITECTURE PATTERNS ===
+
+1. Three-Tier Architecture:
+   - Presentation (Web) -> Application (API) -> Data (Database)
+   - Review: Each tier should be independently scalable
+   - Review: Tiers should communicate through well-defined interfaces
+
+2. Microservices Architecture:
+   - Independent services communicating via APIs or events
+   - Review: Service discovery and load balancing must be present
+   - Review: Each service should have its own data store
+   - Review: Circuit breakers for inter-service communication
+
+3. Event-Driven Architecture:
+   - Services communicate through events/messages
+   - Review: Message queue or event bus must be present (SQS, Service Bus, Pub/Sub)
+   - Review: Dead letter queues for failed message handling
+   - Review: Idempotency in event consumers
+
+4. Serverless Architecture:
+   - Functions and managed services with no server management
+   - Review: Cold start impact on latency-sensitive operations
+   - Review: Function timeout and memory limits
+   - Review: State management (external state store needed)
+
+5. Hub-Spoke Network Topology:
+   - Central hub VPC/VNet with spoke VPCs/VNets peered to it
+   - Review: Shared services in hub (DNS, firewall, bastion)
+   - Review: Spoke isolation for workload separation
+   - Review: Transit connectivity for spoke-to-spoke communication
+
+=== COMMON ANTI-PATTERNS ===
+
+1. Single Point of Failure (SPOF):
+   - Single instance without redundancy
+   - Single AZ/Zone deployment
+   - No failover mechanism for critical components
+   - Recommendation: Deploy across multiple AZs/Zones with load balancing
+
+2. Over-Provisioned Resources:
+   - Fixed large instances instead of auto-scaling
+   - Resources running 24/7 for intermittent workloads
+   - Recommendation: Use auto-scaling and right-sizing tools
+
+3. Public Exposure of Internal Services:
+   - Databases with public IP addresses
+   - Internal APIs exposed to the internet
+   - Recommendation: Use private subnets, Private Link/Endpoints, VPC Service Controls
+
+4. Missing Encryption:
+   - Data at rest without encryption
+   - Communication between services without TLS
+   - Secrets hardcoded in application code
+   - Recommendation: Enable encryption at rest and in transit, use secret management services
+
+5. Monolithic Database:
+   - Single large database serving all microservices
+   - No read replicas for read-heavy workloads
+   - Recommendation: Database per service pattern, read replicas, caching layer
+
+6. No Observability:
+   - Missing centralized logging
+   - No distributed tracing
+   - No alerting on key metrics
+   - Recommendation: Implement the three pillars of observability (logs, metrics, traces)
+
+7. Insufficient Network Segmentation:
+   - Flat network with no subnet isolation
+   - Overly permissive security group/firewall rules
+   - Recommendation: Segment by tier and sensitivity, principle of least privilege for network access
+
+8. No Disaster Recovery Plan:
+   - Single-region deployment with no DR strategy
+   - No tested backup and restore procedures
+   - Recommendation: Define RTO/RPO, implement appropriate DR strategy, test regularly

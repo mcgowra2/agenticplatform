@@ -1,0 +1,9 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Generated config
+agent_config.json
